@@ -1,38 +1,185 @@
-.App {
-  text-align: center;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #d3e0ea, #f9f9f9);
   min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 900px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #2d4a5a;
+}
+
+/* Form */
+
+.student-form {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.student-form input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 16px;
+}
+
+.student-form input:focus {
+  border-color: #2d4a5a;
+  box-shadow: 0 0 6px rgba(45, 74, 90, 0.3);
+}
+
+.form-actions {
+  grid-column: span 3;
+  display: flex;
+  gap: 10px;
+}
+
+.form-actions button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
   color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-.App-link {
-  color: #61dafb;
+.form-actions button[type="submit"] {
+  background: #2d4a5a;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.form-actions button[type="submit"]:hover {
+  background: #1a2a3a;
+}
+
+.cancel-btn {
+  background: #f44336;
+}
+
+.cancel-btn:hover {
+  background: #d32f2f;
+}
+
+/* Student Cards */
+
+.student-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.student-card {
+  background: linear-gradient(135deg, #ffd700, #ffcc33);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+.student-card:hover {
+  transform: translateY(-5px);
+}
+
+.student-card p {
+  margin-bottom: 8px;
+  color: #2d4a5a;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.card-actions button {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card-actions .edit {
+  background: #4caf50;
+}
+
+.card-actions .edit:hover {
+  background: #3e8e41;
+}
+
+.card-actions .delete {
+  background: #f44336;
+}
+
+.card-actions .delete:hover {
+  background: #d32f2f;
+}
+
+.empty {
+  text-align: center;
+  color: gray;
+  margin-top: 20px;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+
+  .form-actions {
+    grid-column: span 2;
   }
-  to {
-    transform: rotate(360deg);
+
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+
+  .container {
+    padding: 20px;
   }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .form-actions {
+    grid-column: span 1;
+    flex-direction: column;
+  }
+
+  .card-actions {
+    flex-direction: column;
+  }
+
+  .card-actions button {
+    width: 100%;
+  }
+
 }
